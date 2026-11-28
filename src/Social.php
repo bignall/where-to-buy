@@ -24,6 +24,9 @@ final class Social {
 	public const AI_AT     = '_wtb_ai_at';
 	public const AI_SOURCE = '_wtb_ai_source';
 
+	/** The product's own page for the AI to read, when store links redirect through a bot check. */
+	public const READ_PAGE = '_wtb_read_page';
+
 	public const REVIEWED     = 'reviewed';
 	public const NEEDS_REVIEW = 'needs_review';
 
@@ -37,7 +40,7 @@ final class Social {
 
 	public static function registerMeta(): void {
 		$auth = static fn ( $allowed, $key, $post_id ): bool => current_user_can( 'edit_post', (int) $post_id );
-		foreach ( array( self::SHORT, self::LONG, self::TAGS, self::STATUS, self::AI_SOURCE ) as $key ) {
+		foreach ( array( self::SHORT, self::LONG, self::TAGS, self::STATUS, self::AI_SOURCE, self::READ_PAGE ) as $key ) {
 			register_post_meta(
 				Items::POST_TYPE,
 				$key,

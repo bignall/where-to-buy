@@ -57,7 +57,7 @@ final class Writer {
 		$tools    = array();
 		$pages    = array_values( array_filter( array_column( $facts['stores'], 'page' ) ) );
 		if ( Settings::get( 'fetch_pages' ) && $pages ) {
-			$tools[] = BetaWebFetchTool20260209::with( maxUses: 2, maxContentTokens: 30000 );
+			$tools[] = BetaWebFetchTool20260209::with( maxUses: 3, maxContentTokens: 30000 );
 		}
 		$messages = array(
 			array(
@@ -185,11 +185,27 @@ final class Writer {
 				// A cloaked link: read the real sales page, not the /go/ redirect.
 				$page = (string) Cloaker::resolve( $entry['alc'] )['target'];
 			}
-			$page     = Items::isUrl( $page ) ? $page : '';
+			$page   = Items::isUrl( $page ) ? $page : '';
+			$amazon = self::isAmazon( $page ) || 'amazon' === (string) $store_id;
+			// Affiliate links (WarriorPlus, JVZoo…) redirect to the real sales page, and Claude's
+			// web fetch neither follows redirects nor opens addresses it wasn't given: give it the
+			// final address.
+			$final    = '' !== $page && ! $amazon ? self::finalUrl( $page ) : '';
 			$stores[] = array(
 				'name'   => (string) $store['name'],
-				'page'   => $page,
-				'amazon' => self::isAmazon( $page ) || 'amazon' === (string) $store_id,
+				'page'   => '' !== $final ? $final : $page,
+				'amazon' => $amazon,
+			);
+		}
+		$read = (string) get_post_meta( $post->ID, Social::READ_PAGE, true );
+		if ( Items::isUrl( $read ) ) {
+			array_unshift(
+				$stores,
+				array(
+					'name'   => __( 'the product’s own page', 'where-to-buy' ),
+					'page'   => $read,
+					'amazon' => self::isAmazon( $read ),
+				)
 			);
 		}
 		$terms = get_the_terms( $post, Items::TAXONOMY );
@@ -234,7 +250,9 @@ final class Writer {
 			$lines[] = 'Categories: ' . implode( ', ', $facts['categories'] );
 		}
 		foreach ( $facts['stores'] as $store ) {
-			$lines[] = 'Sold at ' . $store['name'] . ( '' !== $store['page'] ? ': ' . $store['page'] : '' );
+			$lines[] = __( 'the product’s own page', 'where-to-buy' ) === $store['name']
+				? 'Product page (read this first): ' . $store['page']
+				: 'Sold at ' . $store['name'] . ( '' !== $store['page'] ? ': ' . $store['page'] : '' );
 		}
 		if ( '' !== $facts['social']['short'] || '' !== $facts['social']['long'] ) {
 			$lines[] = 'Existing social posts (improve on them, keep anything specific and true): ' . trim( $facts['social']['short'] . ' / ' . $facts['social']['long'], ' /' );
@@ -242,7 +260,7 @@ final class Writer {
 		$amazon  = (bool) array_filter( array_column( $facts['stores'], 'amazon' ) );
 		$lines[] = '';
 		$lines[] = $can_fetch
-			? 'If the item text above is too thin, read the store page with web_fetch (at most two pages). Amazon pages often block reading; if a page fails, work from what you have.'
+			? 'If the item text above is too thin, read the store page with web_fetch (at most three pages; you may follow a link on that page to the product’s own details). Amazon pages often block reading; if a page fails, work from what you have.'
 			: 'Work only from the item text above.';
 		$lines[] = sprintf(
 			'Write: "description" (1–2 sentences, under 200 characters), "notes" (2–4 short paragraphs separated by blank lines, keep any personal detail from the existing notes), "social_short" (under %1$d characters), "social_long" (1–3 short paragraphs, under %2$d characters), "hashtags" (3–5, without spaces), "image_url" (%3$s), and "comment" (one line for the site owner: anything to check, or empty).',
@@ -273,6 +291,42 @@ final class Writer {
 			'required'             => array( 'description', 'notes', 'social_short', 'social_long', 'hashtags', 'image_url', 'comment' ),
 			'additionalProperties' => false,
 		);
+	}
+
+	/**
+	 * Follow a link's redirects (up to 5) to the page it ends on. '' when it can't be followed or
+	 * doesn't redirect.
+	 *
+	 * @param string $url Link.
+	 */
+	public static function finalUrl( string $url ): string {
+		$start = $url;
+		for ( $hop = 0; $hop < 5; $hop++ ) {
+			$args     = array(
+				'redirection' => 0,
+				'timeout'     => 8,
+				'user-agent'  => 'Mozilla/5.0 (compatible; WhereToBuy/' . \WhereToBuy\App::version() . '; +' . home_url( '/' ) . ')',
+			);
+			$response = wp_safe_remote_head( $url, $args );
+			$code     = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
+			if ( 405 === $code || 403 === $code ) {
+				// Some servers refuse HEAD: ask for the page, but only read its headers.
+				$response = wp_safe_remote_get( $url, $args + array( 'limit_response_size' => 1024 ) );
+				$code     = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
+			}
+			if ( $code < 300 || $code >= 400 ) {
+				break;
+			}
+			$location = (string) wp_remote_retrieve_header( $response, 'location' );
+			if ( '' === $location ) {
+				break;
+			}
+			$url = str_starts_with( $location, '/' ) ? 'https://' . wp_parse_url( $url, PHP_URL_HOST ) . $location : $location;
+			if ( ! Items::isUrl( $url ) ) {
+				return '';
+			}
+		}
+		return $url !== $start ? $url : '';
 	}
 
 	public static function isAmazon( string $url ): bool {

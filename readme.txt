@@ -90,6 +90,7 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 = 0.12.0 =
 * Social posts on items: short post, longer post, hashtags and a Reviewed tick, with a Social column, filter and REST fields. WhereToBuy\Social::get() and ::readyItems() for other plugins.
 * Write with AI: a button in the item editor and a bulk action, using Claude through the official Anthropic PHP SDK (bundled and prefixed, requests go through WordPress). New Where to Buy → AI Writing page for the API key (or the WTB_ANTHROPIC_API_KEY constant), model, effort and voice.
+* Optional "Product page for AI" on each item, for store links that go through a bot check (WarriorPlus); other affiliate redirects are followed automatically.
 * Built on WP Foundation 0.1.6.
 
 = 0.11.0 =

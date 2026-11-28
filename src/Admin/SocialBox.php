@@ -84,6 +84,11 @@ final class SocialBox {
 						<label><input type="checkbox" class="wtb-ai__replace" /> <?php esc_html_e( 'Replace what’s there', 'where-to-buy' ); ?></label>
 					</span>
 				</p>
+				<p class="wtb-ai__page">
+					<label for="wtb-read-page"><?php esc_html_e( 'Product page for AI (optional)', 'where-to-buy' ); ?></label>
+					<input type="url" id="wtb-read-page" name="wtb_social[read_page]" class="large-text" placeholder="https://" value="<?php echo esc_attr( (string) get_post_meta( $post->ID, Social::READ_PAGE, true ) ); ?>" />
+					<span class="description"><?php esc_html_e( 'The product’s own sales page, for Claude to read. Only needed when the store link goes through a page Claude can’t get past (WarriorPlus does this). Save the item after changing it.', 'where-to-buy' ); ?></span>
+				</p>
 				<p class="wtb-ai__status" role="status" aria-live="polite"></p>
 				<div class="wtb-ai__image" hidden>
 					<img alt="" />
@@ -160,6 +165,12 @@ final class SocialBox {
 				'status' => $status,
 			)
 		);
+		$page = esc_url_raw( trim( (string) ( $raw['read_page'] ?? '' ) ), array( 'http', 'https' ) );
+		if ( '' !== $page ) {
+			update_post_meta( $post_id, Social::READ_PAGE, $page );
+		} else {
+			delete_post_meta( $post_id, Social::READ_PAGE );
+		}
 		// The AI button doesn't save; remember that this item was written with AI once it is.
 		if ( ! empty( $raw['ai_at'] ) ) {
 			update_post_meta( $post_id, Social::AI_AT, time() );
