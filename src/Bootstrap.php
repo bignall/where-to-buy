@@ -27,6 +27,14 @@ final class Bootstrap {
 				merge: false
 			)
 			->options( array( Todo::REVIEW_OPTION => 0 ) )
+			->settings( Ai\Settings::store() )
+			->options(
+				array(
+					Ai\Writer::LOG    => array(),
+					Ai\Queue::OPTION  => array(),
+					Ai\Queue::STATUS  => array(),
+				)
+			)
 			->cron( Todo::CRON_HOOK, 'daily' )
 			->postTypes( Items::POST_TYPE )
 			->taxonomies( Items::TAXONOMY )

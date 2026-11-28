@@ -4,7 +4,7 @@ Tags: affiliate, where to buy, amazon, product, recommendations
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 License: GPLv2 or later
 
 Show where to buy the things you recommend: a photo, a short description and a button for each store, with the affiliate disclosure built in.
@@ -19,6 +19,8 @@ Website and guide: https://bignall.github.io/where-to-buy/
 * Buttons use the store's image. Stores without one use the default image with the store name, or a text button when there's no default image either.
 * The disclosure note ("Note: Commissions may be earned from the links above.", editable) shows right under the buttons, plus each shown store's extra disclosure. Links carry rel="sponsored nofollow noopener".
 * Works with Affiliate Link Cloaker: any store can use one of its cloaked /go/ links instead of a pasted URL. Clicks are counted by the cloaker with the item's slug as the sub-ID, and links the cloaker marks dead (paused, banned, ended) are hidden.
+* Social posts on each item: a short post (Bluesky, X, Threads, Mastodon), a longer post (Facebook, LinkedIn, Pinterest) and hashtags, with a "Reviewed" tick. Other plugins (such as RB Site Kit) post only reviewed items. The Items list has a Social column and filter.
+* Write with AI (optional, needs your own Anthropic API key): fills in the short description, longer notes and social posts. Claude starts from the item's own text and reads the store or sales page when that isn't enough, in its own words and without prices or ratings. It can suggest the product image from a non-Amazon sales page. The editor button only fills the form; bulk "Write with AI" works in the background and marks items "Needs review".
 * Built on WP Foundation (activation, upgrades, uninstall, multisite, deactivation survey).
 
 == Installation ==
@@ -77,11 +79,18 @@ Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when 
 
 == External services ==
 
-Where to Buy makes one kind of outside request. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `wtb_resolve_amazon_short_links` filter.
+Where to Buy makes two kinds of outside request. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `wtb_resolve_amazon_short_links` filter.
+
+Write with AI (off until you add an Anthropic API key under Where to Buy → AI Writing) sends the item's title, short description, notes, categories and store links to Anthropic's API (https://api.anthropic.com) when you click "Write with AI" or use the bulk action. Claude may then visit those store pages to read about the product. Anthropic's terms: https://www.anthropic.com/legal/commercial-terms and privacy policy: https://www.anthropic.com/legal/privacy.
 
 Nothing else is sent anywhere. The deactivation survey keeps answers on your own site.
 
 == Changelog ==
+
+= 0.12.0 =
+* Social posts on items: short post, longer post, hashtags and a Reviewed tick, with a Social column, filter and REST fields. WhereToBuy\Social::get() and ::readyItems() for other plugins.
+* Write with AI: a button in the item editor and a bulk action, using Claude through the official Anthropic PHP SDK (bundled and prefixed, requests go through WordPress). New Where to Buy → AI Writing page for the API key (or the WTB_ANTHROPIC_API_KEY constant), model, effort and voice.
+* Built on WP Foundation 0.1.6.
 
 = 0.11.0 =
 * Ready for WordPress.org: tested with WordPress 7.1, an External services section in this readme, and fixes from Plugin Check.
