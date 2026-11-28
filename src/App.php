@@ -28,8 +28,6 @@ final class App {
 		Todo::init();
 		Moved::init();
 		Social::init();
-		Ai\Queue::init();
-		Ai\Rest::init();
 
 		if ( is_admin() ) {
 			Admin\ItemEditor::init();
@@ -37,8 +35,6 @@ final class App {
 			Admin\AddOns::init( $plugin );
 			Admin\TransferPage::init();
 			Admin\SocialBox::init();
-			// The page's labels are translated, so build it at init, not at plugins_loaded.
-			add_action( 'init', static fn () => Admin\AiSettingsPage::init( $plugin ), 1 );
 		}
 	}
 

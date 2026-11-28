@@ -1,7 +1,9 @@
 <?php
 /**
- * The "Social posts" box on the item editor (with the Write with AI button), and the Social
- * column, filter and "Write with AI" bulk action in the Items list.
+ * The "Social posts" box on the item editor, and the Social column and filter in the Items list.
+ *
+ * Add-ons can add to the box with the wtb_social_box_top action (printed above the fields) and
+ * save their own fields with wtb_social_box_saved. Where to Buy Pro adds Write with AI this way.
  *
  * @package WhereToBuy
  */
@@ -10,8 +12,6 @@ declare(strict_types=1);
 
 namespace WhereToBuy\Admin;
 
-use WhereToBuy\Ai\Queue;
-use WhereToBuy\Ai\Settings as AiSettings;
 use WhereToBuy\App;
 use WhereToBuy\Items;
 use WhereToBuy\Social;
@@ -20,7 +20,6 @@ final class SocialBox {
 
 	private const NONCE  = 'wtb_social_nonce';
 	private const FILTER = 'wtb_social';
-	private const BULK   = 'wtb_ai_write';
 
 	public static function init(): void {
 		add_action( 'add_meta_boxes_' . Items::POST_TYPE, array( self::class, 'addBox' ), 20 );
@@ -30,9 +29,6 @@ final class SocialBox {
 		add_action( 'manage_' . Items::POST_TYPE . '_posts_custom_column', array( self::class, 'column' ), 10, 2 );
 		add_action( 'restrict_manage_posts', array( self::class, 'filterMenu' ) );
 		add_action( 'pre_get_posts', array( self::class, 'filterQuery' ) );
-		add_filter( 'bulk_actions-edit-' . Items::POST_TYPE, array( self::class, 'bulkActions' ) );
-		add_filter( 'handle_bulk_actions-edit-' . Items::POST_TYPE, array( self::class, 'handleBulk' ), 10, 3 );
-		add_action( 'admin_notices', array( self::class, 'notice' ) );
 	}
 
 	public static function addBox(): void {
@@ -45,69 +41,19 @@ final class SocialBox {
 		if ( ! $screen || Items::POST_TYPE !== $screen->post_type || ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
 			return;
 		}
-		wp_enqueue_script( 'wtb-ai-editor', App::url( 'assets/ai-editor.js' ), array( 'wp-api-fetch' ), App::version(), true );
-		wp_localize_script(
-			'wtb-ai-editor',
-			'wtbAi',
-			array(
-				'item'    => (int) get_the_ID(),
-				'short'   => Social::SHORT_MAX,
-				'long'    => Social::LONG_MAX,
-				'text'    => array(
-					'working'   => __( 'Claude is reading and writing. This can take a minute or two…', 'where-to-buy' ),
-					'done'      => __( 'Done. Read it through, change anything that isn’t right, then save.', 'where-to-buy' ),
-					'readPage'  => __( 'Claude read the store page.', 'where-to-buy' ),
-					'fromItem'  => __( 'Written from the item’s own text.', 'where-to-buy' ),
-					'kept'      => __( 'Fields that already had text were kept. Tick “Replace what’s there” to rewrite them.', 'where-to-buy' ),
-					'failed'    => __( 'Writing failed:', 'where-to-buy' ),
-					'imageDone' => __( 'Photo set.', 'where-to-buy' ),
-					'saveFirst' => __( 'Save the item once (as a draft is fine) before writing with AI.', 'where-to-buy' ),
-				),
-			)
-		);
+		wp_enqueue_script( 'wtb-social', App::url( 'assets/social.js' ), array(), App::version(), true );
 	}
 
 	public static function render( \WP_Post $post ): void {
-		$s      = Social::get( $post->ID );
-		$at     = (int) get_post_meta( $post->ID, Social::AI_AT, true );
-		$source = (string) get_post_meta( $post->ID, Social::AI_SOURCE, true );
+		$s = Social::get( $post->ID );
 		wp_nonce_field( self::NONCE, self::NONCE );
+		/**
+		 * Print extra content at the top of the Social posts box (for example an AI writing button).
+		 *
+		 * @param \WP_Post $post Item.
+		 */
+		do_action( 'wtb_social_box_top', $post );
 		?>
-		<div class="wtb-ai">
-			<?php if ( AiSettings::isConfigured() ) : ?>
-				<p class="wtb-ai__bar">
-					<button type="button" class="button button-secondary wtb-ai__write"><?php esc_html_e( 'Write with AI', 'where-to-buy' ); ?></button>
-					<span class="wtb-ai__opts">
-						<label><input type="checkbox" class="wtb-ai__fill" value="description" checked /> <?php esc_html_e( 'Short description', 'where-to-buy' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__fill" value="notes" checked /> <?php esc_html_e( 'Longer notes', 'where-to-buy' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__fill" value="social" checked /> <?php esc_html_e( 'Social posts', 'where-to-buy' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__replace" /> <?php esc_html_e( 'Replace what’s there', 'where-to-buy' ); ?></label>
-					</span>
-				</p>
-				<p class="wtb-ai__page">
-					<label for="wtb-read-page"><?php esc_html_e( 'Product page for AI (optional)', 'where-to-buy' ); ?></label>
-					<input type="url" id="wtb-read-page" name="wtb_social[read_page]" class="large-text" placeholder="https://" value="<?php echo esc_attr( (string) get_post_meta( $post->ID, Social::READ_PAGE, true ) ); ?>" />
-					<span class="description"><?php esc_html_e( 'The product’s own sales page, for Claude to read. Only needed when the store link goes through a page Claude can’t get past (WarriorPlus does this). Save the item after changing it.', 'where-to-buy' ); ?></span>
-				</p>
-				<p class="wtb-ai__status" role="status" aria-live="polite"></p>
-				<div class="wtb-ai__image" hidden>
-					<img alt="" />
-					<p><button type="button" class="button wtb-ai__use-image"><?php esc_html_e( 'Use as the item’s photo', 'where-to-buy' ); ?></button>
-					<span class="description"><?php esc_html_e( 'Product image from the sales page. Only use images the seller lets affiliates use.', 'where-to-buy' ); ?></span></p>
-				</div>
-			<?php else : ?>
-				<p class="description">
-					<?php
-					printf(
-						/* translators: %s: link to the AI Writing settings. */
-						wp_kses_post( __( 'Add an Anthropic API key under <a href="%s">AI Writing</a> to write these with AI.', 'where-to-buy' ) ),
-						esc_url( AiSettingsPage::url() )
-					);
-					?>
-				</p>
-			<?php endif; ?>
-		</div>
-
 		<p>
 			<label for="wtb-social-short"><strong><?php esc_html_e( 'Short post', 'where-to-buy' ); ?></strong>
 			<span class="description"><?php esc_html_e( 'Bluesky, X, Threads and Mastodon. A link to this item and a disclosure are added when it’s posted.', 'where-to-buy' ); ?></span></label>
@@ -128,19 +74,7 @@ final class SocialBox {
 			<label><input type="checkbox" name="wtb_social[reviewed]" value="1" <?php checked( $s['reviewed'] ); ?> />
 			<strong><?php esc_html_e( 'Reviewed: ready for social posts', 'where-to-buy' ); ?></strong></label>
 			<?php if ( Social::NEEDS_REVIEW === $s['status'] ) : ?>
-				<span class="wtb-status wtb-status--warn"><?php esc_html_e( 'Written by AI, needs review', 'where-to-buy' ); ?></span>
-			<?php endif; ?>
-			<?php if ( $at ) : ?>
-				<br /><span class="description">
-				<?php
-				printf(
-					/* translators: 1: date, 2: where the text came from. */
-					esc_html__( 'Last written with AI on %1$s (%2$s).', 'where-to-buy' ),
-					esc_html( wp_date( (string) get_option( 'date_format' ), $at ) ),
-					'page' === $source ? esc_html__( 'read the store page', 'where-to-buy' ) : esc_html__( 'from the item’s own text', 'where-to-buy' )
-				);
-				?>
-				</span>
+				<span class="wtb-status wtb-status--warn"><?php esc_html_e( 'Needs review', 'where-to-buy' ); ?></span>
 			<?php endif; ?>
 		</p>
 		<?php
@@ -165,17 +99,13 @@ final class SocialBox {
 				'status' => $status,
 			)
 		);
-		$page = esc_url_raw( trim( (string) ( $raw['read_page'] ?? '' ) ), array( 'http', 'https' ) );
-		if ( '' !== $page ) {
-			update_post_meta( $post_id, Social::READ_PAGE, $page );
-		} else {
-			delete_post_meta( $post_id, Social::READ_PAGE );
-		}
-		// The AI button doesn't save; remember that this item was written with AI once it is.
-		if ( ! empty( $raw['ai_at'] ) ) {
-			update_post_meta( $post_id, Social::AI_AT, time() );
-			update_post_meta( $post_id, Social::AI_SOURCE, 'page' === ( $raw['ai_source'] ?? '' ) ? 'page' : 'item' );
-		}
+		/**
+		 * After the Social posts box is saved, for add-ons' own fields in it.
+		 *
+		 * @param int                  $post_id Item.
+		 * @param array<string, mixed> $raw     Submitted wtb_social fields (unslashed, unsanitized).
+		 */
+		do_action( 'wtb_social_box_saved', $post_id, $raw );
 	}
 
 	/** @param array<string, string> $cols */
@@ -253,52 +183,5 @@ final class SocialBox {
 			return;
 		}
 		$query->set( 'meta_query', $meta );
-	}
-
-	/** @param array<string, string> $actions */
-	public static function bulkActions( array $actions ): array {
-		if ( AiSettings::isConfigured() ) {
-			$actions[ self::BULK ] = __( 'Write with AI', 'where-to-buy' );
-		}
-		return $actions;
-	}
-
-	/**
-	 * @param string    $redirect Where to go after.
-	 * @param string    $action   Bulk action.
-	 * @param list<int> $ids      Chosen items.
-	 */
-	public static function handleBulk( string $redirect, string $action, array $ids ): string {
-		if ( self::BULK !== $action || ! current_user_can( 'edit_posts' ) ) {
-			return $redirect;
-		}
-		$ids = array_values( array_filter( array_map( 'intval', $ids ), static fn ( int $id ): bool => current_user_can( 'edit_post', $id ) ) );
-		Queue::add( $ids );
-		return add_query_arg( 'wtb_ai_queued', count( $ids ), $redirect );
-	}
-
-	/** On the Items list: how bulk writing is going. */
-	public static function notice(): void {
-		$screen = get_current_screen();
-		if ( ! $screen || 'edit-' . Items::POST_TYPE !== $screen->id ) {
-			return;
-		}
-		$pending = count( Queue::pending() );
-		$status  = Queue::status();
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
-		$queued = isset( $_GET['wtb_ai_queued'] ) ? absint( $_GET['wtb_ai_queued'] ) : 0;
-		if ( $queued ) {
-			/* translators: %d: number of items. */
-			echo '<div class="notice notice-info is-dismissible"><p>' . esc_html( sprintf( _n( '%d item is queued for writing with AI. They’re written one at a time in the background and marked “Needs review”.', '%d items are queued for writing with AI. They’re written one at a time in the background and marked “Needs review”.', $queued, 'where-to-buy' ), $queued ) ) . '</p></div>';
-		} elseif ( $pending ) {
-			/* translators: 1: items left, 2: items done. */
-			echo '<div class="notice notice-info"><p>' . esc_html( sprintf( __( 'Writing with AI: %1$d left, %2$d done. Reload to see progress.', 'where-to-buy' ), $pending, $status['done'] ) ) . '</p></div>';
-		}
-		if ( $status['failed'] && ! $pending ) {
-			/* translators: 1: number of failed items, 2: the last error. */
-			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( sprintf( __( 'Writing with AI failed for %1$d item(s). Last error: %2$s', 'where-to-buy' ), $status['failed'], $status['error'] ) ) . '</p></div>';
-			// Shown once.
-			update_option( Queue::STATUS, array_merge( $status, array( 'failed' => 0, 'error' => '' ) ), false );
-		}
 	}
 }
