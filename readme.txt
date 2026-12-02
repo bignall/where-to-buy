@@ -5,7 +5,7 @@ Tags: affiliate, where to buy, amazon, product, recommendations
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.12.0
+Stable tag: 0.13.0
 License: GPLv2 or later
 
 Show where to buy the things you recommend: a photo, a short description and a button for each store, with the affiliate disclosure built in.
@@ -87,7 +87,7 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 
 == Changelog ==
 
-= Unreleased =
+= 0.13.0 =
 * A support box on the General Settings and Store Settings screens, with optional free registration. Registering is never needed to use the plugin, nothing is sent until you submit the form, and each user can hide the box.
 * Built on WP Foundation 0.1.8.
 
