@@ -1,5 +1,6 @@
 === Where to Buy ===
 Contributors: bignall
+Donate link: https://rbcreativesolutions.net/support/?plugin=where-to-buy
 Tags: affiliate, where to buy, amazon, product, recommendations
 Requires at least: 6.4
 Tested up to: 7.1
@@ -80,9 +81,15 @@ Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when 
 
 Where to Buy makes one kind of outside request. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `wtb_resolve_amazon_short_links` filter.
 
+If you choose to register (free, optional, from the box on the settings screens), Where to Buy sends your name, email address, site address, plugin version, WordPress version and language to RB Creative Solutions at rbcreativesolutions.net, and only when you submit the form. Nothing is sent if you don't register, and the plugin works the same either way. Marketing email needs its own tick box and an email confirmation. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
+
 Nothing else is sent anywhere. The deactivation survey keeps answers on your own site.
 
 == Changelog ==
+
+= Unreleased =
+* A support box on the General Settings and Store Settings screens, with optional free registration. Registering is never needed to use the plugin, nothing is sent until you submit the form, and each user can hide the box.
+* Built on WP Foundation 0.1.8.
 
 = 0.12.0 =
 * Social posts on items: short post, longer post, hashtags and a Reviewed tick, with a Social column, filter and REST fields. WhereToBuy\Social::get(), ::isReady() and ::readyItems() for other plugins (RB Site Kit posts only reviewed items).
