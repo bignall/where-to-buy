@@ -5,7 +5,7 @@ Tags: affiliate, where to buy, amazon, product, recommendations
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.13.0
+Stable tag: 0.13.1
 License: GPLv2 or later
 
 Show where to buy the things you recommend: a photo, a short description and a button for each store, with the affiliate disclosure built in.
@@ -86,6 +86,12 @@ If you choose to register (free, optional, from the box on the settings screens)
 Nothing else is sent anywhere. The deactivation survey keeps answers on your own site.
 
 == Changelog ==
+
+= 0.13.1 =
+* Registering now sends a confirmation email, and the support box tells you to click its link (and to check your spam folder).
+* The registration form says registering means occasional emails about plugin updates; the tick box is for regular tips and news on top of that.
+* If you hide the support box, a Show the support box link in the admin footer brings it back.
+* Built on WP Foundation 0.1.9.
 
 = 0.13.0 =
 * A support box on the General Settings and Store Settings screens, with optional free registration. Registering is never needed to use the plugin, nothing is sent until you submit the form, and each user can hide the box.

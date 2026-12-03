@@ -39,7 +39,8 @@ final class Bootstrap {
 					__( 'Early access to new versions', 'where-to-buy' ),
 					__( 'Setup tips for Where to Buy', 'where-to-buy' ),
 				),
-				privacyUrl: self::PRIVACY_URL
+				privacyUrl: self::PRIVACY_URL,
+				confirmByEmail: true
 			)
 			->screens(
 				Items::POST_TYPE . '_page_' . SettingsPage::SLUG,
