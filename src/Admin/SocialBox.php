@@ -2,8 +2,8 @@
 /**
  * The "Social posts" box on the item editor, and the Social column and filter in the Items list.
  *
- * Add-ons can add to the box with the wtb_social_box_top action (printed above the fields) and
- * save their own fields with wtb_social_box_saved. Where to Buy Pro adds Write with AI this way.
+ * Add-ons can add to the box with the where_to_buy_social_box_top action (printed above the
+ * fields) and save their own fields with where_to_buy_social_box_saved. Where to Buy Pro adds Write with AI this way.
  *
  * @package WhereToBuy
  */
@@ -52,7 +52,8 @@ final class SocialBox {
 		 *
 		 * @param \WP_Post $post Item.
 		 */
-		do_action( 'wtb_social_box_top', $post );
+		do_action_deprecated( 'wtb_social_box_top', array( $post ), '0.14.0', 'where_to_buy_social_box_top' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		do_action( 'where_to_buy_social_box_top', $post );
 		?>
 		<p>
 			<label for="wtb-social-short"><strong><?php esc_html_e( 'Short post', 'where-to-buy' ); ?></strong>
@@ -105,7 +106,8 @@ final class SocialBox {
 		 * @param int                  $post_id Item.
 		 * @param array<string, mixed> $raw     Submitted wtb_social fields (unslashed, unsanitized).
 		 */
-		do_action( 'wtb_social_box_saved', $post_id, $raw );
+		do_action_deprecated( 'wtb_social_box_saved', array( $post_id, $raw ), '0.14.0', 'where_to_buy_social_box_saved' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		do_action( 'where_to_buy_social_box_saved', $post_id, $raw );
 	}
 
 	/** @param array<string, string> $cols */

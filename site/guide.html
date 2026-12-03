@@ -157,14 +157,15 @@
 
 		<h2 id="developers">For developers</h2>
 		<table class="plain">
-			<tr><th>REST</th><td>Items are at <code>/wp-json/wp/v2/wtb_item</code>, with a read-only <code>wtb_buttons</code> field listing the buttons that show (store, name, url, image).</td></tr>
-			<tr><th><code>wtb_buttons</code></th><td>Filter the buttons for an item: <code>( $buttons, $item_id )</code>.</td></tr>
-			<tr><th><code>wtb_box_html</code>, <code>wtb_card_html</code></th><td>Filter the buy box and card markup: <code>( $html, $item_id )</code>.</td></tr>
-			<tr><th><code>wtb_item_slug</code></th><td>Filter the URL slug.</td></tr>
-			<tr><th><code>wtb_normalize_store_url</code></th><td>Filter a store link as an item is saved: <code>( $url, $pasted_url, $store )</code>. Return <code>$pasted_url</code> to keep links exactly as pasted.</td></tr>
-			<tr><th><code>wtb_resolve_amazon_short_links</code></th><td>Return <code>false</code> to leave <code>amzn.to</code> and <code>a.co</code> links unshortened instead of following them.</td></tr>
-			<tr><th><code>wtb_item_block_editor</code></th><td>Return <code>true</code> to edit items in the block editor instead of the classic screen.</td></tr>
+			<tr><th>REST</th><td>Items are at <code>/wp-json/wp/v2/wtb_item</code>, with a read-only <code>where_to_buy_buttons</code> field listing the buttons that show (store, name, url, image).</td></tr>
+			<tr><th><code>where_to_buy_buttons</code></th><td>Filter the buttons for an item: <code>( $buttons, $item_id )</code>.</td></tr>
+			<tr><th><code>where_to_buy_box_html</code>, <code>where_to_buy_card_html</code></th><td>Filter the buy box and card markup: <code>( $html, $item_id )</code>.</td></tr>
+			<tr><th><code>where_to_buy_item_slug</code></th><td>Filter the URL slug.</td></tr>
+			<tr><th><code>where_to_buy_normalize_store_url</code></th><td>Filter a store link as an item is saved: <code>( $url, $pasted_url, $store )</code>. Return <code>$pasted_url</code> to keep links exactly as pasted.</td></tr>
+			<tr><th><code>where_to_buy_resolve_amazon_short_links</code></th><td>Return <code>false</code> to leave <code>amzn.to</code> and <code>a.co</code> links unshortened instead of following them.</td></tr>
+			<tr><th><code>where_to_buy_item_block_editor</code></th><td>Return <code>true</code> to edit items in the block editor instead of the classic screen.</td></tr>
 		</table>
+		<p>Before 0.14.0 these hooks started with <code>wtb_</code>. The old names still work but are deprecated.</p>
 
 		<h2 id="moving">Moving to another site</h2>
 		<p>Use <strong>General Settings → Move or back up</strong> to move Where to Buy to another site, or to keep a backup.</p>

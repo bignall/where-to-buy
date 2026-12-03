@@ -50,7 +50,11 @@ final class ItemEditor {
 		 *
 		 * @param bool $use Default false.
 		 */
-		return Items::POST_TYPE === $post_type ? (bool) apply_filters( 'wtb_item_block_editor', false ) : $use;
+		if ( Items::POST_TYPE !== $post_type ) {
+			return $use;
+		}
+		$block = apply_filters_deprecated( 'wtb_item_block_editor', array( false ), '0.14.0', 'where_to_buy_item_block_editor' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		return (bool) apply_filters( 'where_to_buy_item_block_editor', $block );
 	}
 
 	public static function addBox(): void {
@@ -171,7 +175,8 @@ final class ItemEditor {
 						 * @param array{url: string, alc: int} $entry Saved link.
 						 * @param \WP_Post                     $post  Item.
 						 */
-						do_action( 'wtb_item_link_fields', $store, $entry, $post );
+						do_action_deprecated( 'wtb_item_link_fields', array( $store, $entry, $post ), '0.14.0', 'where_to_buy_item_link_fields' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+						do_action( 'where_to_buy_item_link_fields', $store, $entry, $post );
 						?>
 					</td>
 					<td class="wtb-links__status">
@@ -239,7 +244,8 @@ final class ItemEditor {
 		 * @param array<string, array{url: string, alc: int}> $links   Saved links by store id.
 		 * @param array<string, mixed>                         $raw     Submitted wtb_links rows (unslashed, unsanitized).
 		 */
-		do_action( 'wtb_item_links_saved', $post_id, $links, $raw );
+		do_action_deprecated( 'wtb_item_links_saved', array( $post_id, $links, $raw ), '0.14.0', 'where_to_buy_item_links_saved' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		do_action( 'where_to_buy_item_links_saved', $post_id, $links, $raw );
 	}
 
 	/** @param array<string, string> $cols */

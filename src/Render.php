@@ -123,7 +123,8 @@ final class Render {
 		 * @param string $html    Markup.
 		 * @param int    $item_id Item ID.
 		 */
-		return (string) apply_filters( 'wtb_box_html', $html, $item_id );
+		$html = apply_filters_deprecated( 'wtb_box_html', array( $html, $item_id ), '0.14.0', 'where_to_buy_box_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		return (string) apply_filters( 'where_to_buy_box_html', $html, $item_id );
 	}
 
 	/**
@@ -159,7 +160,8 @@ final class Render {
 		}
 		$html .= $box . '</div></article>';
 
-		return (string) apply_filters( 'wtb_card_html', $html, $item_id );
+		$html = apply_filters_deprecated( 'wtb_card_html', array( $html, $item_id ), '0.14.0', 'where_to_buy_card_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		return (string) apply_filters( 'where_to_buy_card_html', $html, $item_id );
 	}
 
 	/** List page title: the setting, else the post type's name. */
@@ -212,7 +214,8 @@ final class Render {
 		 *
 		 * @param string $html Markup.
 		 */
-		return (string) apply_filters( 'wtb_disclosure_html', $html );
+		$html = apply_filters_deprecated( 'wtb_disclosure_html', array( $html ), '0.14.0', 'where_to_buy_disclosure_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		return (string) apply_filters( 'where_to_buy_disclosure_html', $html );
 	}
 
 	/**

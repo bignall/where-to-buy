@@ -34,7 +34,8 @@ final class Templates {
 		 *
 		 * @param bool $register Default true.
 		 */
-		if ( ! apply_filters( 'wtb_block_templates', true ) ) {
+		$register = apply_filters_deprecated( 'wtb_block_templates', array( true ), '0.14.0', 'where_to_buy_block_templates' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		if ( ! apply_filters( 'where_to_buy_block_templates', $register ) ) {
 			return;
 		}
 		register_block_template(

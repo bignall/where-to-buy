@@ -5,8 +5,9 @@ Tags: affiliate, where to buy, amazon, product, recommendations
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.13.2
+Stable tag: 0.14.0
 License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Show where to buy the things you recommend: a photo, a short description and a button for each store, with the affiliate disclosure built in.
 
@@ -65,12 +66,16 @@ Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when 
 
 == Hooks ==
 
-* `wtb_item_slug` (default: the slug from settings, "where-to-buy"): URL base.
-* `wtb_buttons( $buttons, $item_id )`: filter the buttons that show.
-* `wtb_item_link_fields( $store, $entry, $post )`: print extra fields under a store's link in the item editor.
-* `wtb_item_links_saved( $post_id, $links, $raw )`: runs after the item editor saves the links.
-* `wtb_box_html( $html, $item_id )`, `wtb_card_html( $html, $item_id )`, `wtb_disclosure_html( $html )`: filter the output.
-* `wtb_block_templates` (default true): register the basic block theme templates.
+* `where_to_buy_item_slug` (default: the slug from settings, "where-to-buy"): URL base.
+* `where_to_buy_buttons( $buttons, $item_id )`: filter the buttons that show.
+* `where_to_buy_item_link_fields( $store, $entry, $post )`: print extra fields under a store's link in the item editor.
+* `where_to_buy_item_links_saved( $post_id, $links, $raw )`: runs after the item editor saves the links.
+* `where_to_buy_box_html( $html, $item_id )`, `where_to_buy_card_html( $html, $item_id )`, `where_to_buy_disclosure_html( $html )`: filter the output.
+* `where_to_buy_block_templates` (default true): register the basic block theme templates.
+* `where_to_buy_social_box_top( $post )`, `where_to_buy_social_box_saved( $post_id, $raw )`: add fields to the Social posts box and save them.
+* `where_to_buy_normalize_store_url( $url, $pasted_url, $store )`, `where_to_buy_resolve_amazon_short_links` (default true), `where_to_buy_item_block_editor` (default false).
+
+Before 0.14.0 these hooks started with `wtb_`. The old names still work but are deprecated.
 
 == Notes ==
 
@@ -79,13 +84,23 @@ Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when 
 
 == External services ==
 
-Where to Buy makes one kind of outside request. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `wtb_resolve_amazon_short_links` filter.
+Where to Buy makes one kind of outside request. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `where_to_buy_resolve_amazon_short_links` filter.
 
-If you choose to register (free, optional, from the box on the settings screens), Where to Buy sends your name, email address, site address, plugin version, WordPress version and language to RB Creative Solutions at rbcreativesolutions.net, and only when you submit the form. Nothing is sent if you don't register, and the plugin works the same either way. Marketing email needs its own tick box and an email confirmation. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
+If you choose to register (free, optional, from the box on the settings screens), Where to Buy sends your name, email address, site address, plugin version, WordPress version and language to RB Creative Solutions at rbcreativesolutions.net, and only when you submit the form. Nothing is sent if you don't register, and the plugin works the same either way. You confirm your address by email first. Registering means occasional emails about plugin updates; regular tips and news need their own tick box. Every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
 
 Nothing else is sent anywhere. The deactivation survey keeps answers on your own site.
 
+== Screenshots ==
+
+1. An item on a post: your photo, a short description, a button for each store and the disclosure note.
+2. Editing an item: paste a link for each store, and see which links will show and why the others won't.
+3. Store Settings: each store's domains, affiliate tag and extra disclosure. Drag to set the button order.
+
 == Changelog ==
+
+= 0.14.0 =
+* Hooks now start with `where_to_buy_` instead of `wtb_`, for example `where_to_buy_buttons`. The old names still work and show a deprecation notice when debugging is on.
+* Clearer readme for WordPress.org: what registering sends, screenshots and licence.
 
 = 0.13.2 =
 * Registered with the wrong address? The support box now has a link to register with a different email.

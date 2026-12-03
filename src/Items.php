@@ -108,7 +108,9 @@ final class Items {
 		 *
 		 * @param string $slug From settings; default "where-to-buy".
 		 */
-		$slug = sanitize_title( (string) apply_filters( 'wtb_item_slug', '' !== $slug ? $slug : Settings::DEFAULT_SLUG ) );
+		$slug = '' !== $slug ? $slug : Settings::DEFAULT_SLUG;
+		$slug = apply_filters_deprecated( 'wtb_item_slug', array( $slug ), '0.14.0', 'where_to_buy_item_slug' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$slug = sanitize_title( (string) apply_filters( 'where_to_buy_item_slug', $slug ) );
 		return '' !== $slug ? $slug : Settings::DEFAULT_SLUG;
 	}
 
@@ -207,7 +209,8 @@ final class Items {
 		 * @param list<array{store: array, href: string}> $out     Buttons.
 		 * @param int                                     $item_id Item ID.
 		 */
-		return apply_filters( 'wtb_buttons', $out, $item_id );
+		$out = apply_filters_deprecated( 'wtb_buttons', array( $out, $item_id ), '0.14.0', 'where_to_buy_buttons' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		return apply_filters( 'where_to_buy_buttons', $out, $item_id );
 	}
 
 	/** Absolute http(s) URL with a real-looking host and nothing that could break out of an attribute. */
@@ -252,7 +255,8 @@ final class Items {
 			 *
 			 * @param bool $resolve Default true.
 			 */
-			$resolve    = apply_filters( 'wtb_resolve_amazon_short_links', true ) ? array( self::class, 'resolveRedirect' ) : null;
+			$resolve    = apply_filters_deprecated( 'wtb_resolve_amazon_short_links', array( true ), '0.14.0', 'where_to_buy_resolve_amazon_short_links' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+			$resolve    = apply_filters( 'where_to_buy_resolve_amazon_short_links', $resolve ) ? array( self::class, 'resolveRedirect' ) : null;
 			$normalized = AmazonLinks::shorten( $url, (string) $store['tag_value'], (string) $store['tag_param'], $resolve );
 		}
 
@@ -263,7 +267,8 @@ final class Items {
 		 * @param string $url        Link as pasted.
 		 * @param array  $store      Store the link is for.
 		 */
-		return (string) apply_filters( 'wtb_normalize_store_url', $normalized, $url, $store );
+		$normalized = apply_filters_deprecated( 'wtb_normalize_store_url', array( $normalized, $url, $store ), '0.14.0', 'where_to_buy_normalize_store_url' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		return (string) apply_filters( 'where_to_buy_normalize_store_url', $normalized, $url, $store );
 	}
 
 	/** Follow a short link's redirects (up to 5) to the Amazon page it points at. '' on failure. */
