@@ -5,7 +5,7 @@ Tags: affiliate, where to buy, amazon, product, recommendations
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.14.0
+Stable tag: 0.14.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,9 +33,9 @@ Website and guide: https://bignall.github.io/where-to-buy/
 
 == Add-ons ==
 
-Both are paid add-ons from RB Creative Solutions. Where to Buy itself is free and complete without them.
+Two free add-ons from RB Creative Solutions. Where to Buy is complete without them.
 
-* [Where to Buy Pro](https://rbcreativesolutions.net/where-to-buy-pro/) turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying. Needs Affiliate Link Cloaker.
+* [Where to Buy Pro](https://rbcreativesolutions.net/where-to-buy-pro/) writes item descriptions and social posts with AI (with your own Anthropic API key), turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying. Needs Affiliate Link Cloaker.
 * [Where to Buy Templates](https://rbcreativesolutions.net/where-to-buy-templates/) adds ready-made item and list pages in two layouts, for Etch or any block theme.
 
 == Placing items ==
@@ -44,7 +44,7 @@ On an item's own page the buy box is added after the content (turn this off in s
 
 Blocks: "Where to Buy" (choose an item; show the full card or just the buttons) and "Where to Buy: Store buttons" (the buttons for the current item, for templates and Query Loops; heading and disclosure notes can be switched off).
 
-Templates: with a block theme on WordPress 6.7+, the plugin supplies basic templates for an item's page and the list page (also used for categories). Your theme's own templates, or ones you edit in the Site Editor, take over. Turn them off with the `wtb_block_templates` filter. The list page title, introduction and disclosure are set in General Settings → List page.
+Templates: with a block theme on WordPress 6.7+, the plugin supplies basic templates for an item's page and the list page (also used for categories). Your theme's own templates, or ones you edit in the Site Editor, take over. Turn them off with the `where_to_buy_block_templates` filter. The list page title, introduction and disclosure are set in General Settings → List page.
 
 Shortcodes:
 
@@ -97,6 +97,10 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Store Settings: each store's domains, affiliate tag and extra disclosure. Drag to set the button order.
 
 == Changelog ==
+
+= 0.14.1 =
+* Where to Buy Pro and Where to Buy Templates are now free. The Add-ons box and readme say so, and mention Pro's Write with AI.
+* Readme: the filter for the block templates is `where_to_buy_block_templates`.
 
 = 0.14.0 =
 * Hooks now start with `where_to_buy_` instead of `wtb_`, for example `where_to_buy_buttons`. The old names still work and show a deprecation notice when debugging is on.

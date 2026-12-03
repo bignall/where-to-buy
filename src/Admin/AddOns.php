@@ -32,13 +32,13 @@ final class AddOns {
 			'where-to-buy-pro/where-to-buy-pro.php'             => array(
 				'name'  => __( 'Where to Buy Pro', 'where-to-buy' ),
 				'link'  => __( 'Pro add-on', 'where-to-buy' ),
-				'about' => __( 'Turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying.', 'where-to-buy' ),
+				'about' => __( 'Free. Writes item descriptions and social posts with AI, turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying.', 'where-to-buy' ),
 				'url'   => 'https://rbcreativesolutions.net/where-to-buy-pro/',
 			),
 			'where-to-buy-templates/where-to-buy-templates.php' => array(
 				'name'  => __( 'Where to Buy Templates', 'where-to-buy' ),
 				'link'  => __( 'Templates', 'where-to-buy' ),
-				'about' => __( 'Ready-made item and list pages in two layouts, for Etch or any block theme.', 'where-to-buy' ),
+				'about' => __( 'Free. Ready-made item and list pages in two layouts, for Etch or any block theme.', 'where-to-buy' ),
 				'url'   => 'https://rbcreativesolutions.net/where-to-buy-templates/',
 			),
 		);
