@@ -10,7 +10,7 @@
  *
  * Importing adds what's missing: stores are matched by id or name, items whose address already
  * exists are skipped, and the web address (slug) of the site you import into is kept. Cloaked
- * links (Affiliate Link Cloaker) are matched by their /go/ name on the new site, or replaced by
+ * links (Offer Link Cloaker) are matched by their /go/ name on the new site, or replaced by
  * the address they lead to.
  *
  * @package WhereToBuy
@@ -404,7 +404,7 @@ final class Transfer {
 		return $report;
 	}
 
-	/** An Affiliate Link Cloaker link with this name on this site, or 0. */
+	/** An Offer Link Cloaker link with this name on this site, or 0. */
 	private static function cloakedLinkHere( string $slug ): int {
 		if ( '' === $slug || ! Cloaker::active() ) {
 			return 0;

@@ -1,6 +1,6 @@
 <?php
 /**
- * Optional link-up with Affiliate Link Cloaker: an item's store can use one of its cloaked
+ * Optional link-up with Offer Link Cloaker: an item's store can use one of its cloaked
  * /go/ links instead of a pasted URL. Clicks are then counted by the cloaker, with the item's
  * slug as the sub-ID, and links the cloaker marks as dead are hidden.
  *

@@ -20,7 +20,7 @@ Website and guide: https://bignall.github.io/where-to-buy/
 * On each item, paste a link per store. A store's button only shows when its link is a full https address on one of that store's domains. The editor says which links show and why the others don't.
 * Buttons use the store's image. Stores without one use the default image with the store name, or a text button when there's no default image either.
 * The disclosure note ("Note: Commissions may be earned from the links above.", editable) shows right under the buttons, plus each shown store's extra disclosure. Links carry rel="sponsored nofollow noopener".
-* Works with Affiliate Link Cloaker: any store can use one of its cloaked /go/ links instead of a pasted URL. Clicks are counted by the cloaker with the item's slug as the sub-ID, and links the cloaker marks dead (paused, banned, ended) are hidden.
+* Works with Offer Link Cloaker: any store can use one of its cloaked /go/ links instead of a pasted URL. Clicks are counted by the cloaker with the item's slug as the sub-ID, and links the cloaker marks dead (paused, banned, ended) are hidden.
 * Social posts on each item: a short post (Bluesky, X, Threads, Mastodon), a longer post (Facebook, LinkedIn, Pinterest) and hashtags, with a "Reviewed" tick. Other plugins (such as RB Site Kit) post only reviewed items. The Items list has a Social column and filter.
 * Built on WP Foundation (activation, upgrades, uninstall, multisite, deactivation survey).
 
@@ -35,7 +35,7 @@ Website and guide: https://bignall.github.io/where-to-buy/
 
 Two free add-ons from RB Creative Solutions. Where to Buy is complete without them.
 
-* [Where to Buy Pro](https://rbcreativesolutions.net/where-to-buy-pro/) writes item descriptions and social posts with AI (with your own Anthropic API key), turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying. Needs Affiliate Link Cloaker.
+* [Where to Buy Pro](https://rbcreativesolutions.net/where-to-buy-pro/) writes item descriptions and social posts with AI (with your own Anthropic API key), turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying. Needs Offer Link Cloaker.
 * [Where to Buy Templates](https://rbcreativesolutions.net/where-to-buy-templates/) adds ready-made item and list pages in two layouts, for Etch or any block theme.
 
 == Placing items ==
